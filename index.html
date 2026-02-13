@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Surprise ❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .top-header {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px;
+      color: #ff1e6c;
+      text-align: center;
+      margin-bottom: 50px;
+      text-shadow: 0 4px 12px rgba(255, 0, 100, 0.3);
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) translateX(0) rotate(0deg); opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) translateX(50px) rotate(360deg); opacity: 0; }
+    }
+
+    .main-container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 30px 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 0, 100, 0.3);
+      max-width: 450px;
+      width: 90%;
+      z-index: 1;
+      position: relative;
+    }
+
+    #open-btn {
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      background: linear-gradient(45deg, #ff5c8d, #ff2e6b);
+      color: white;
+      transition: 0.4s;
+      box-shadow: 0 0 15px #ff2e6b;
+      animation: pulse 2s infinite;
+    }
+
+    #open-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 25px #ff1e6c;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    #valentine-section {
+      margin-top: 20px;
+      display: none;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity:0; transform: translateY(10px); }
+      to { opacity:1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 30px;
+      margin-bottom: 15px;
+      color: #ff1e6c;
+      transition: 0.5s;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 20px;
+      color: #333;
+      line-height: 1.5;
+      transition: opacity 0.5s;
+    }
+
+    .nav-buttons button {
+      padding: 12px 26px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 17px;
+      background: linear-gradient(45deg, #ff5c8d, #ff2e6b);
+      color: white;
+      transition: 0.3s;
+    }
+
+    .nav-buttons button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px #ff2e6b;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #ff1e6c;
+      opacity: 0.8;
+      pointer-events: none;
+      animation: confettiFall 3s linear infinite;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    @media(max-width: 500px){
+      h1 { font-size: 28px; }
+      p { font-size: 15px; }
+      #open-btn { font-size: 18px; padding: 12px 25px; }
+      .top-header { font-size: 28px; margin-bottom: 40px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-header">Few Things I Wanna Address You ❤️</div>
+
+  <div id="hearts"></div>
+  <div id="confetti-container"></div>
+
+  <div class="main-container">
+    <button id="open-btn">Open 💌</button>
+
+    <div id="valentine-section">
+      <h1 id="day-heading"></h1>
+      <p id="day-paragraph"></p>
+
+      <div class="nav-buttons">
+        <button id="prev-btn">← Previous</button>
+        <button id="next-btn">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts
+    const heartContainer = document.getElementById('hearts');
+    const emojis = ['❤️','💖','💘','💝','🌹','🍫','💌','✨','💗'];
+
+    for(let i=0; i<35; i++){
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random()*100 + 'vw';
+      heart.style.fontSize = (16 + Math.random()*28) + 'px';
+      heart.style.animationDuration = (4 + Math.random()*5) + 's';
+      heart.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+      heartContainer.appendChild(heart);
+    }
+
+    // Valentine days
+    const days = [
+      {heading: "🌹 Rose Day", text: "In my head you keep blooming like a flower each moments during my days; every parts of your body is like the petals that shows the defination of a beauty; providing a Aroma and shines bright; i want this flower to keep blooming more even if it costs my life and patients ,i will keep pouring love as a water for a beutiful flower like you!"},
+      {heading: "🍫 Chocolate Day", text: "On the occasion of this specific days I pray to god that you will only hear the sweetest things about you from others; some chocolates are bitter but has the more dense nutritions, likewise some times are bitter but I hope time will make more meaningful for our lifes."},
+      {heading: "🧸 Teddy Day", text: "Teddies are made to just keep it as a decorations; I wish you will be my teddy but rather than just a decoration you are a teddy that sits right next to my heart and gives me the warmth of love."},
+      {heading: "🤝 Promise Day", text: "Today, I promise that I will keep your promises; I won't be doing any stupid things to hurt you again, I won't be keeping you restricted, I won't give you any boundaries, I will be supporting you without catching by you!"},
+      {heading: "🤗 Hug Day", text: "On this day I hope you found something that gives you strength to find your peace and happiness, giving virtual warmth hugs from here; hope you are okay in every aspect of your life."},
+      {heading: "😘 Kiss Day", text: "I would never forget the first time I had with you; It was awkward fun romance laugh and emotions; my silvias still craves the moments that I had with you; even in this situation I am hoping to give a forehead kiss on you & say everything is fine!"},
+      {heading: "❤️ Valentine’s Day", text: "Happy Valentine’s Day! Wishing you will get love from your parents, sisters and from your loved ones. The bond between us might be not as strong as it was but I only remember you as my pride, my sight, and my mine. Have a good day dear 💖."}
+    ];
+
+    let currentIndex = 0;
+    const headingEl = document.getElementById('day-heading');
+    const paragraphEl = document.getElementById('day-paragraph');
+    const openBtn = document.getElementById('open-btn');
+    const valSection = document.getElementById('valentine-section');
+
+    function updateContent(index){
+      headingEl.innerText = days[index].heading;
+      paragraphEl.innerText = days[index].text;
+      if(days[index].heading.includes("Valentine")) startConfetti();
+    }
+
+    openBtn.addEventListener('click', () => {
+      valSection.style.display = 'block';
+      openBtn.style.display = 'none';
+      updateContent(currentIndex); // <-- Fix: show correct first day content
+    });
+
+    document.getElementById('next-btn').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % days.length;
+      updateContent(currentIndex);
+    });
+
+    document.getElementById('prev-btn').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + days.length) % days.length;
+      updateContent(currentIndex);
+    });
+
+    function startConfetti(){
+      const container = document.getElementById('confetti-container');
+      container.innerHTML = '';
+
+      for(let i=0;i<50;i++){
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random()*100 + 'vw';
+        confetti.style.animationDuration = (2+Math.random()*3)+'s';
+        container.appendChild(confetti);
+      }
+    }
+  </script>
+
+</body>
+</html>
